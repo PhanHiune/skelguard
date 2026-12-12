@@ -1,0 +1,10 @@
+build/
+data/*
+models/*
+!data/README.md
+!models/README.md
+__pycache__/
+*.egg-info/
+.venv/
+*.so
+*.pyd
