@@ -8,10 +8,11 @@
 | GĐ 1: 1.3 Demo IoU + vùng cấm | `SKG-33` (demo MVP) |
 | GĐ 2: 2.1–2.4 Kalman, Hungarian, ByteTrack | `SKG-10`, `SKG-16`, `SKG-23` |
 | GĐ 3: 3.1–3.3 `IInferenceBackend`, OpenVINO | `SKG-9`, `SKG-24` |
-| GĐ 4: 4.1–4.3 Chuẩn hóa, đặc trưng, EMA | `SKG-11`, `SKG-19` |
+| GĐ 4: 4.1–4.3 Chuẩn hóa, đặc trưng (gồm ngã), EMA | `SKG-11`, `SKG-19` |
 | GĐ 5: 5.1–5.3 Luật, hysteresis, pipeline C++ | `SKG-29`, `SKG-30`, `SKG-31` |
-| GĐ 6: 6.0–6.4 `tinynet` PyTorch + C++ | `SKG-17`, `SKG-25`, `SKG-28` |
+| GĐ 6: 6.0–6.4 `tinynet` PyTorch + C++ (mô hình ngã) | `SKG-17`, `SKG-25`, `SKG-26`, `SKG-28` |
 | GĐ 7–9: INT8, ONNX RT/ARM, ARAL/FAR/điện | `SKG-39..40`, `SKG-45..46`, `SKG-51..54` |
+| Chưa ánh xạ | `SKG-12`, `SKG-15`, `SKG-20`, `SKG-21`, `SKG-26`, `SKG-27` |
 
 ## Mục tiêu hiện tại
 Hoàn tất Tác vụ 1.2 (`SKG-14`): chạy `python/demo/run_video.py` trên video mẫu của người dùng và đo FPS CPU thật.
@@ -19,11 +20,10 @@ Hoàn tất Tác vụ 1.2 (`SKG-14`): chạy `python/demo/run_video.py` trên vi
 ## Đã xong
 - `SKG-2` (một phần) | Môi trường Windows + tách repo git `skelguard/` | `d9562a2` | `pytest 5/5`, `ctest 1/1`
 - `SKG-13` (1.1) | CI Windows, Linux x86, Linux ARM | `c1f7ac0` | CI run `49011714658` xanh 3/3 job
+- `SKG-14` (một phần 1.2) | `pose_prep.py`, `test_pose_prep.py`, `run_video.py`, `requirements.txt`, `docs/LICENSES.md`, `.github/workflows/ci.yml` | `328dae6` | `pytest 10/10`, `ctest 1/1`, CI run `49072512902` xanh 3/3 job
 
 ## Đang làm / Tiếp theo
-1. **(a)** Sửa CI: cài `opencv-python-headless`, không dùng `pytest.importorskip`, đảm bảo test chạy thật trên cả 3 job.
-2. **(b)** Thêm test golden cho `decode_simcc` và `get_affine_transform` với đáp án tính tay.
-3. **(c)** Chạy `run_video.py` trên video của người dùng (`SKG-14`), báo cáo 3 lần chạy.
+1. **(c)** Chạy `run_video.py` trên video mẫu của người dùng (`SKG-14`), báo cáo 3 lần chạy.
 
 ## Quyết định đã chốt
 Xem chi tiết tại [docs/DECISIONS.md](DECISIONS.md).
@@ -41,5 +41,5 @@ ctest --test-dir build/cpp -C Release --output-on-failure
 ```
 
 ## Bẫy đã gặp
-- CI thiếu `opencv-python-headless` gây lỗi import `cv2` ở `test_pose_prep.py` (đã ghim `5.1.0.95` trong `ci.yml`).
+- CI thiếu `opencv-python-headless` gây lỗi import `cv2` ở `test_pose_prep.py`.
 - Windows: luôn dùng `.\.venv\Scripts\python.exe -m ...`, không gọi `pip.exe`/`pytest.exe`; thư mục cha có `.venv` riêng nên phải chạy đúng trong `skelguard/`.

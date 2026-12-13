@@ -11,3 +11,4 @@ Giai đoạn hiện tại: 1
 ## Nhật ký
 - `2026-12-13 | SKG-2 | d9562a2 | .\.venv\Scripts\python.exe -m pytest -v; cmake/ctest | pytest 5/5 (2.10s), ctest 1/1 (0.13s) trên Windows MSVC 19.44, không dùng WSL.`
 - `2026-12-13 | SKG-13 | c1f7ac0 | gh run watch 49011714658 | CI 3/3 job xanh: windows-latest 1m52s, ubuntu-latest 29s, ubuntu-24.04-arm 34s.`
+- `2026-12-13 | SKG-14 (một phần) | 328dae6 | gh run view 49072512902 | pose_prep + golden tests + run_video + deps/LICENSES; pytest 10/10, ctest 1/1, CI 3/3 job xanh (win 1m23s, linux x86 45s, linux arm 24s). Chờ video mẫu.`

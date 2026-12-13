@@ -7,3 +7,4 @@
 - **2026-12-13 | Hạn chế trọng số `body7`:** Giữ `rtmpose_s_body7_256x192.onnx` cho giai đoạn nghiên cứu; trọng số `body7` có hạn chế phi thương mại nên phải thay bằng checkpoint COCO-only hoặc tự huấn luyện trước khi phát hành thương mại.
 - **2026-12-13 | Hành vi mục tiêu:** Tập trung 3 hành vi: (a) xâm nhập vùng cấm, (b) lảng vảng (`dwell time`), (c) ngã; chưa làm đánh nhau hay giật đồ.
 - **2026-12-13 | CI & Test ảnh:** Cài `opencv-python-headless==5.1.0.95` trong cả 3 job CI (`windows-latest`, `ubuntu-latest`, `ubuntu-24.04-arm`), **không dùng** `pytest.importorskip` để `test_pose_prep` chạy thật trên mọi OS.
+- **2026-12-13 | Video mẫu:** Video mẫu giữ cục bộ trong `data/`, không commit, không gửi đi đâu.
