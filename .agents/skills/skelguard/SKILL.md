@@ -5,7 +5,7 @@ description: Quy trình làm việc cho dự án SkelGuard (C++17 + Python, phá
 
 # Quy trình một tác vụ
 
-1. **Định vị.** Đọc `docs/PROGRESS.md` và tiêu chí của giai đoạn trong `docs/PLAN.md`.
+1. **Định vị.** Luôn đọc `docs/STATE.md` và `docs/DECISIONS.md`. Không đọc toàn bộ `docs/PROGRESS.md` và `docs/PLAN.md`: chỉ đọc mục của tác vụ hiện tại trong `docs/PLAN.md` và vài mục cuối của `docs/PROGRESS.md` (hoặc tìm theo mã `SKG-n`).
 2. **Lập kế hoạch.** Liệt kê file sẽ tạo/sửa, giao diện (chữ ký hàm, shape, kiểu, đơn vị) và cách kiểm chứng.
    Dừng lại chờ người dùng duyệt trước khi viết code.
 3. **Tham chiếu Python** trong `python/skelguard/reference/<module>.py`, chỉ dùng numpy/scipy, rõ ràng hơn là nhanh.
@@ -15,7 +15,7 @@ description: Quy trình làm việc cho dự án SkelGuard (C++17 + Python, phá
 6. **Test**: `cpp/tests/test_<module>.cpp` cho ca biên; `tests/python/test_<module>.py` so C++ với tham chiếu
    trên dữ liệu ngẫu nhiên có seed cố định.
 7. **Chạy** toàn bộ lệnh trong `AGENTS.md`. Chưa chạy thì không được nói là đã đạt.
-8. **Ghi lại** vào `docs/PROGRESS.md`: việc đã xong, lệnh đã chạy, kết quả, việc còn mở.
+8. **Ghi lại** vào `docs/STATE.md`, `docs/PROGRESS.md` (thêm 1 mục tối đa 5 dòng, không ghi đè mục cũ), và `docs/DECISIONS.md` (nếu có quyết định mới).
 
 # Quy ước dữ liệu
 - Box: `float32 [N,4]`, dạng `x1,y1,x2,y2`, pixel của ảnh gốc.
