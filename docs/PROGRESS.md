@@ -17,3 +17,4 @@ Giai đoạn hiện tại: 1
   - `cmake -S . -B build/cpp -DSKELGUARD_TESTS=ON -DSKELGUARD_PYTHON=OFF` → thành công (tải GoogleTest `v1.15.2`).
   - `cmake --build build/cpp --config Release` → thành công (`skelguard_core.lib`, `skelguard_tests.exe`).
   - `ctest --test-dir build/cpp -C Release --output-on-failure` → `1/1` (`100% tests passed`, `Iou.IdenticalPartialAndDegenerate`).
+- Tác vụ 1.1 (CI Windows, Linux x86, Linux ARM) đạt: tách repo riêng tại `https://github.com/PhanHiune/skelguard` (private), GitHub Actions run `49011714658` xanh cả 3 job (`windows-latest` 1m52s, `ubuntu-latest` 29s, `ubuntu-24.04-arm` 34s).
