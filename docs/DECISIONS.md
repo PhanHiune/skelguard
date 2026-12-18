@@ -8,3 +8,4 @@
 - **2026-12-13 | Hành vi mục tiêu:** Tập trung 3 hành vi: (a) xâm nhập vùng cấm, (b) lảng vảng (`dwell time`), (c) ngã; chưa làm đánh nhau hay giật đồ.
 - **2026-12-13 | CI & Test ảnh:** Cài `opencv-python-headless==5.1.0.95` trong cả 3 job CI (`windows-latest`, `ubuntu-latest`, `ubuntu-24.04-arm`), **không dùng** `pytest.importorskip` để `test_pose_prep` chạy thật trên mọi OS.
 - **2026-12-13 | Video mẫu:** Video mẫu giữ cục bộ trong `data/`, không commit, không gửi đi đâu.
+- **2026-12-18 | Demo CPU PERC:** Mặc định ONNX/ OpenCV dùng 4 intra-op threads; kết quả quét 20 khung cho thấy 4 thread nhanh hơn 1/8/12. `--detector-stride=3` là đường fast tùy chọn, `stride=1` giữ đường tham chiếu.

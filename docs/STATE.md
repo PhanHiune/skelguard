@@ -15,7 +15,7 @@
 | Chưa ánh xạ | `SKG-12`, `SKG-15`, `SKG-20`, `SKG-21`, `SKG-26`, `SKG-27` |
 
 ## Mục tiêu hiện tại
-Hoàn tất Tác vụ 1.2 (`SKG-14`): chạy `python/demo/run_video.py` trên video mẫu của người dùng và đo FPS CPU thật.
+Tối ưu demo PERC (`SKG-78`): đo p50/p95 từng bước, tìm luồng tốt nhất và đường detector thưa khung.
 
 ## Đã xong
 - `SKG-2` (một phần) | Môi trường Windows + tách repo git `skelguard/` | `d9562a2` | `pytest 5/5`, `ctest 1/1`
@@ -23,13 +23,14 @@ Hoàn tất Tác vụ 1.2 (`SKG-14`): chạy `python/demo/run_video.py` trên vi
 - `SKG-14` (một phần 1.2) | `pose_prep.py`, `test_pose_prep.py`, `run_video.py`, `requirements.txt`, `docs/LICENSES.md`, `.github/workflows/ci.yml` | `328dae6` | `pytest 10/10`, `ctest 1/1`, CI run `49072512902` xanh 3/3 job
 
 ## Đang làm / Tiếp theo
-1. **(c)** Chạy `run_video.py` trên video mẫu của người dùng (`SKG-14`), báo cáo 3 lần chạy.
+1. **SKG-78** đã tối ưu nhánh benchmark; test và build xanh.
+2. **Tiếp theo:** hoàn tất đo 1127 khung sau tối ưu, rồi đóng `SKG-14`.
 
 ## Quyết định đã chốt
 Xem chi tiết tại [docs/DECISIONS.md](DECISIONS.md).
 
 ## Rào cản / câu hỏi chờ tôi
-- Cần video mẫu từ người dùng (đường dẫn thật) để chạy bước (c) cho `SKG-14`.
+- `SKG-14` chờ lặp 1127 khung bằng đường tham chiếu/nhanh sau khi SKG-78 Review.
 - ARAL chưa rõ có tải được không (chốt giữa ARAL và NTU RGB+D 120).
 
 ## Lệnh build/test chuẩn
